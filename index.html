@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KFC – Kitchen Fresh Creations | 100% Pure Veg India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --red: #E4002B;
+  --red-dark: #B8001F;
+  --red-light: #FF1A40;
+  --green: #2ECC71;
+  --green-dark: #27AE60;
+  --green-deep: #1A8C45;
+  --yellow: #FFC72C;
+  --yellow-dark: #E6B000;
+  --cream: #FFF9F0;
+  --off-white: #FAFAF7;
+  --text-dark: #1A1A1A;
+  --text-mid: #444444;
+  --text-light: #888888;
+  --shadow-soft: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-card: 0 16px 48px rgba(0,0,0,0.12);
+  --shadow-hover: 0 24px 64px rgba(228,0,43,0.18);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--red);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: white;
+  letter-spacing: 4px;
+  animation: loaderPulse 1.2s ease-in-out infinite alternate;
+}
+.loader-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  margin-top: 8px;
+  letter-spacing: 6px;
+  font-weight: 300;
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%; width: 0;
+  background: var(--yellow);
+  border-radius: 2px;
+  animation: loaderFill 1.8s ease forwards;
+}
+@keyframes loaderPulse { from { opacity: 0.7; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes loaderFill { to { width: 100%; } }
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+}
+header.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+  padding: 12px 5%;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+}
+.logo-badge {
+  width: 46px; height: 46px;
+  background: var(--red);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: white;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 16px rgba(228,0,43,0.35);
+  transition: transform var(--transition);
+}
+.nav-logo:hover .logo-badge { transform: rotate(-5deg) scale(1.05); }
+
+.logo-text { line-height: 1.1; }
+.logo-text-main {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  display: block;
+}
+.logo-text-sub {
+  font-size: 0.65rem;
+  color: var(--text-light);
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: color var(--transition);
+}
+header.scrolled .nav-links a { color: var(--text-dark); }
+header:not(.scrolled) .nav-links a { color: white; }
+header:not(.scrolled) .nav-links a:hover { color: var(--yellow); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 2px; background: var(--red);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform var(--transition);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-cta {
+  background: var(--red);
+  color: white !important;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(228,0,43,0.35);
+  transition: transform var(--transition), box-shadow var(--transition) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(228,0,43,0.45) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+header.scrolled .hamburger span { background: var(--text-dark); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--red);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-20px);
+  transition: all 0.4s ease;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+.mobile-menu a {
+  text-decoration: none;
+  color: white;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  transition: color var(--transition), transform var(--transition);
+}
+.mobile-menu a:hover { color: var(--yellow); transform: translateX(8px); }
+.mobile-menu-cta {
+  background: white !important;
+  color: var(--red) !important;
+  padding: 14px 40px;
+  border-radius: 100px;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+  margin-top: 16px;
+}
+
+/* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+section { position: relative; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(46,204,113,0.12);
+  border: 1px solid rgba(46,204,113,0.3);
+  color: var(--green-dark);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.section-heading span { color: var(--red); }
+
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* Fade-in animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+
+/* Curve dividers */
+.curve-bottom {
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  line-height: 0;
+}
+.curve-top {
+  position: absolute; top: -2px; left: 0; right: 0;
+  line-height: 0;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1A0008 0%, var(--red-dark) 40%, var(--red) 70%, #FF3355 100%);
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(255,199,44,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(46,204,113,0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+}
+
+.hero-grain {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--yellow);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  color: white;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.hero-headline .accent { color: var(--yellow); }
+.hero-headline .green-accent { color: #5DFFA0; }
+
+.hero-subtext {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 460px;
+  font-weight: 300;
+}
+
+.hero-cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--yellow);
+  color: var(--text-dark);
+  padding: 15px 32px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  box-shadow: 0 8px 32px rgba(255,199,44,0.4);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: ctaPulse 3s ease-in-out infinite;
+}
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(255,199,44,0.4); }
+  50% { box-shadow: 0 8px 48px rgba(255,199,44,0.7); }
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  padding: 15px 24px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; transform: translateY(-2px); }
+
+.hero-trust-strip {
+  display: flex; align-items: center; gap: 24px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.trust-item { display: flex; align-items: center; gap: 8px; }
+.trust-icon {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+}
+.trust-text { color: rgba(255,255,255,0.75); font-size: 0.8rem; font-weight: 500; }
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.hero-food-stack {
+  position: relative;
+  width: 420px; height: 420px;
+}
+
+.food-circle-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(255,199,44,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: rotateSlow 20s linear infinite;
+}
+
+.food-ring {
+  position: absolute; inset: 20px;
+  border: 2px dashed rgba(255,255,255,0.1);
+  border-radius: 50%;
+  animation: rotateSlow 15s linear infinite reverse;
+}
+
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+.food-img-main {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4), 0 0 0 8px rgba(255,255,255,0.08);
+  animation: floatMain 4s ease-in-out infinite;
+}
+@keyframes floatMain {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-12px); }
+}
+
+.food-chip {
+  position: absolute;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  animation: floatChip 3s ease-in-out infinite;
+}
+.food-chip-1 { top: 30px; left: -20px; animation-delay: 0s; }
+.food-chip-2 { bottom: 60px; right: -30px; animation-delay: 1s; }
+.food-chip-3 { top: 50%; right: -50px; animation-delay: 2s; }
+@keyframes floatChip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.chip-icon { font-size: 1.3rem; }
+.chip-text { font-size: 0.75rem; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+.chip-sub { font-size: 0.65rem; color: var(--text-light); font-weight: 400; }
+
+/* ============================================================
+   TRUST METRICS
+   ============================================================ */
+#trust {
+  background: var(--cream);
+  padding: 80px 0;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.trust-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+}
+.trust-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.trust-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.trust-card-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.trust-card-label {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.trust-card-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(46,204,113,0.1);
+  color: var(--green-dark);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   MENU SECTION
+   ============================================================ */
+#menu {
+  padding: 100px 0;
+  background: var(--off-white);
+}
+
+.menu-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 56px;
+  gap: 24px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  group: true;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.menu-card-img {
+  width: 100%; height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.menu-card:hover .menu-card-img { transform: scale(1.06); }
+
+.menu-card-img-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.menu-card-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--green);
+  color: white;
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.menu-card-tag.jain { background: var(--yellow); color: var(--text-dark); }
+.menu-card-tag.fasting { background: #9B59B6; }
+
+.menu-card-body { padding: 22px 24px 26px; }
+
+.menu-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.menu-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.menu-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.menu-card-price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--red);
+  letter-spacing: 1px;
+}
+.menu-card-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--red);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none; cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.menu-card-btn:hover { background: var(--red-dark); transform: scale(1.04); }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials {
+  background: var(--red);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.testimonials-header { text-align: center; margin-bottom: 56px; }
+.testimonials-header .section-tag {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.25);
+  color: var(--yellow);
+}
+.testimonials-header .section-heading { color: white; }
+.testimonials-header .section-heading span { color: var(--yellow); }
+
+.testimonials-track {
+  display: flex; gap: 24px;
+  animation: scrollTrack 30s linear infinite;
+  width: max-content;
+}
+.testimonials-track:hover { animation-play-state: paused; }
+@keyframes scrollTrack { to { transform: translateX(-50%); } }
+
+.testi-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 340px;
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+.testi-card:hover { background: rgba(255,255,255,0.14); }
+
+.testi-stars { color: var(--yellow); font-size: 1rem; margin-bottom: 14px; }
+.testi-text {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testi-quote-mark {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: rgba(255,199,44,0.3);
+  line-height: 0.5;
+  margin-bottom: 8px;
+  display: block;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+.testi-name { color: white; font-weight: 700; font-size: 0.9rem; }
+.testi-location { color: rgba(255,255,255,0.55); font-size: 0.78rem; }
+.testi-veg-badge {
+  margin-left: auto;
+  background: rgba(46,204,113,0.2);
+  border: 1px solid rgba(46,204,113,0.4);
+  color: #5DFFA0;
+  border-radius: 100px;
+  padding: 3px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   LOCATIONS
+   ============================================================ */
+#locations {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.locations-header { text-align: center; margin-bottom: 48px; }
+
+.city-tabs {
+  display: flex; justify-content: center; gap: 8px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.city-tab {
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 2px solid rgba(0,0,0,0.1);
+  background: transparent;
+  color: var(--text-mid);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.city-tab:hover { border-color: var(--red); color: var(--red); }
+.city-tab.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  box-shadow: 0 4px 16px rgba(228,0,43,0.3);
+}
+
+.city-panel { display: none; }
+.city-panel.active {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  animation: panelFadeIn 0.4s ease;
+}
+@keyframes panelFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.outlet-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.outlet-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+
+.outlet-icon {
+  width: 42px; height: 42px;
+  background: rgba(228,0,43,0.08);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.outlet-name { font-weight: 700; font-size: 1rem; color: var(--text-dark); }
+.outlet-address { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+.outlet-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.outlet-tag {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.tag-veg { background: rgba(46,204,113,0.1); color: var(--green-dark); }
+.tag-jain { background: rgba(255,199,44,0.15); color: #A07800; }
+.tag-24h { background: rgba(52,152,219,0.1); color: #2980B9; }
+
+.outlet-dir-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border: none; background: none; cursor: pointer;
+  padding: 0;
+  transition: gap var(--transition);
+  font-family: var(--font-body);
+}
+.outlet-dir-btn:hover { gap: 10px; }
+
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #0F0F0F;
+  padding: 64px 0 0;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .logo-badge { background: var(--red); margin-bottom: 16px; }
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: white;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.footer-brand-tagline {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+.footer-desc {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  max-width: 260px;
+  margin-bottom: 24px;
+}
+
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.social-btn:hover { background: var(--red); color: white; transform: translateY(-3px); }
+
+.footer-col h4 {
+  color: white;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color var(--transition), padding-left var(--transition);
+}
+.footer-col a:hover { color: var(--yellow); padding-left: 4px; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom-text { color: rgba(255,255,255,0.25); font-size: 0.78rem; }
+
+.veg-disclaimer {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(46,204,113,0.1);
+  border: 1px solid rgba(46,204,113,0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.veg-square {
+  width: 10px; height: 10px;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   FLOATING ELEMENTS
+   ============================================================ */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.45);
+  z-index: 998;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: waFloat 4s ease-in-out infinite;
+}
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+@keyframes waFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+
+.mobile-sticky-cta {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 997;
+  background: white;
+  padding: 12px 16px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.1);
+  gap: 10px;
+}
+.sticky-cta-btn {
+  flex: 1;
+  text-align: center;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform var(--transition);
+}
+.sticky-cta-btn:active { transform: scale(0.97); }
+.sticky-cta-order { background: var(--red); color: white; }
+.sticky-cta-menu { background: rgba(228,0,43,0.1); color: var(--red); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-sticky-cta { display: flex; }
+
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .hero-food-stack { width: 280px; height: 280px; }
+  .food-img-main { width: 200px; height: 200px; }
+  .food-chip-3 { display: none; }
+  .hero-cta-group { justify-content: center; }
+  .hero-trust-strip { justify-content: center; flex-wrap: wrap; }
+  .hero-subtext { margin-left: auto; margin-right: auto; }
+
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-header { flex-direction: column; align-items: flex-start; }
+  .city-panel.active { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .whatsapp-btn { bottom: 80px; }
+
+  .hero-food-stack { margin: 0 auto; }
+}
+
+@media (max-width: 480px) {
+  .trust-grid { grid-template-columns: 1fr; }
+  .hero-headline { font-size: 3rem; }
+  .hero-cta-group { flex-direction: column; }
+  .hero-cta-group a, .hero-cta-group button { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loader">
+  <div class="loader-logo">KFC</div>
+  <div class="loader-sub">KITCHEN FRESH CREATIONS</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ============================================================
+     MOBILE MENU
+     ============================================================ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#menu" onclick="closeMobileMenu()">Jain Options</a>
+  <a href="#locations" onclick="closeMobileMenu()">Locations</a>
+  <a href="#locations" onclick="closeMobileMenu()">Offers</a>
+  <a href="#locations" onclick="closeMobileMenu()">Contact</a>
+  <a href="#locations" class="mobile-menu-cta" onclick="closeMobileMenu()">Order Now →</a>
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="header">
+  <a href="#" class="nav-logo">
+    <div class="logo-badge">KFC</div>
+    <div class="logo-text">
+      <span class="logo-text-main">KITCHEN FRESH</span>
+      <span class="logo-text-sub">CREATIONS • 100% VEG</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#menu">Jain Options</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#locations">Offers</a></li>
+    <li><a href="#locations">Contact</a></li>
+    <li><a href="#locations" class="nav-cta">Order Now</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grain"></div>
+
+  <div class="container hero-inner">
+    <!-- Left content -->
+    <div>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Now Serving Pure Veg Across India
+      </div>
+
+      <h1 class="hero-headline">
+        India's<br>
+        Favourite <span class="accent">KFC,</span><br>
+        Now <span class="green-accent">100%</span> Veg 🌱
+      </h1>
+
+      <p class="hero-subtext">
+        From crispy burgers to fasting favourites — crafted fresh with love,
+        just for you. Shuddh Veg. Full Taste.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#menu" class="btn-primary">
+          🍔 Explore Menu
+        </a>
+        <a href="#menu" class="btn-secondary">
+          🙏 Jain Options
+        </a>
+        <a href="#locations" class="btn-ghost">
+          Order Now →
+        </a>
+      </div>
+
+      <div class="hero-trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon">🌱</div>
+          <div class="trust-text">100% Veg<br>Kitchens</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🙏</div>
+          <div class="trust-text">Jain<br>Friendly</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📍</div>
+          <div class="trust-text">500+<br>Locations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right visual -->
+    <div class="hero-visual">
+      <div class="hero-food-stack">
+        <div class="food-circle-bg"></div>
+        <div class="food-ring"></div>
+        <img
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80"
+          alt="Veg Burger"
+          class="food-img-main"
+        />
+
+        <div class="food-chip food-chip-1">
+          <div class="chip-icon">🌿</div>
+          <div class="chip-text">
+            <div>Pure Veg</div>
+            <div class="chip-sub">FSSAI Certified</div>
+          </div>
+        </div>
+
+        <div class="food-chip food-chip-2">
+          <div class="chip-icon">⭐</div>
+          <div class="chip-text">
+            <div>4.8 Rating</div>
+            <div class="chip-sub">1M+ Reviews</div>
+          </div>
+        </div>
+
+        <div class="food-chip food-chip-3">
+          <div class="chip-icon">🔥</div>
+          <div class="chip-text">
+            <div>Crispy Fresh</div>
+            <div class="chip-sub">Made to Order</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="curve-bottom">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+      <path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" fill="#FFF9F0"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST METRICS
+     ============================================================ -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card fade-up">
+        <span class="trust-card-icon">🌱</span>
+        <div class="trust-card-num" data-count="100">0</div>
+        <div class="trust-card-label">% Pure Veg Kitchens<br>Across India</div>
+        <div class="trust-card-badge">✓ FSSAI Certified</div>
+      </div>
+      <div class="trust-card fade-up delay-1">
+        <span class="trust-card-icon">🙏</span>
+        <div class="trust-card-num" data-count="50">0</div>
+        <div class="trust-card-label">+ Jain-Friendly<br>Menu Items</div>
+        <div class="trust-card-badge">✓ No Onion / Garlic</div>
+      </div>
+      <div class="trust-card fade-up delay-2">
+        <span class="trust-card-icon">📍</span>
+        <div class="trust-card-num" data-count="500">0</div>
+        <div class="trust-card-label">+ Locations<br>Pan India</div>
+        <div class="trust-card-badge">✓ Growing Fast</div>
+      </div>
+      <div class="trust-card fade-up delay-3">
+        <span class="trust-card-icon">❤️</span>
+        <div class="trust-card-num" data-count="10">0</div>
+        <div class="trust-card-label">Lakh+ Happy<br>Customers Monthly</div>
+        <div class="trust-card-badge">✓ 4.8★ Avg Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU SECTION
+     ============================================================ -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header fade-up">
+      <div>
+        <div class="section-tag">🍽️ Our Menu</div>
+        <h2 class="section-heading">Crafted for <span>Every Craving</span></h2>
+        <p class="section-sub">From Jain meals to fasting specials — there's something fresh for everyone at KFC.</p>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Card 1 -->
+      <div class="menu-card fade-up">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80" alt="Veg Burgers" class="menu-card-img" />
+          <span class="menu-card-tag">🌱 VEG</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Veg Burgers</div>
+          <div class="menu-card-desc">Aloo Tikki, Paneer & more — crispy, juicy, and packed with flavour in every bite.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹99+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="menu-card fade-up delay-1">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop&q=80" alt="Crispy Snacks" class="menu-card-img" />
+          <span class="menu-card-tag">🌱 VEG</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Crispy Snacks & Patties</div>
+          <div class="menu-card-desc">Golden-fried perfection. Our signature crispy veg patties with secret spice blend.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹79+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="menu-card fade-up delay-2">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80" alt="Fasting Specials" class="menu-card-img" />
+          <span class="menu-card-tag fasting">🕉️ FASTING</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Fasting Specials</div>
+          <div class="menu-card-desc">Sabudana Vada, Singhare ki Puri & more. Full taste, zero compromise on Navratri.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹89+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="menu-card fade-up">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=600&auto=format&fit=crop&q=80" alt="Jain Meals" class="menu-card-img" />
+          <span class="menu-card-tag jain">🙏 JAIN</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Jain Meals</div>
+          <div class="menu-card-desc">Zero onion, zero garlic — 100% Jain-certified ingredients prepared in a dedicated section.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹129+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="menu-card fade-up delay-1">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop&q=80" alt="Combos & Meals" class="menu-card-img" />
+          <span class="menu-card-tag">🌱 VEG</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Combos & Meals</div>
+          <div class="menu-card-desc">Burger + Fries + Drink at unbeatable value. Family buckets also available for sharing.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹199+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="menu-card fade-up delay-2">
+        <div class="menu-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&auto=format&fit=crop&q=80" alt="Beverages" class="menu-card-img" />
+          <span class="menu-card-tag">🌱 VEG</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Beverages & Sides</div>
+          <div class="menu-card-desc">Aam Panna, Jaljeera Cooler, Classic Fries and Kacchi Lassi — pure desi refreshment.</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">₹49+</div>
+            <button class="menu-card-btn">Add to Cart +</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="curve-top">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;transform:scaleY(-1)">
+      <path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" fill="#FAFAF7"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <div class="section-tag">❤️ Reviews</div>
+      <h2 class="section-heading">What Our <span>Customers</span> Say</h2>
+    </div>
+  </div>
+
+  <!-- Scrolling Track (doubled for infinite loop) -->
+  <div style="overflow:hidden; padding: 0 0 16px;">
+    <div class="testimonials-track" id="testiTrack">
+      <!-- Set A -->
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Finally a fast food place my whole family can eat at! The Jain burger is genuinely better than anything I've had elsewhere. Absolutely no compromise on taste.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="testi-avatar" alt="Priya" />
+          <div>
+            <div class="testi-name">Priya Mehta</div>
+            <div class="testi-location">Ahmedabad, Gujarat</div>
+          </div>
+          <div class="testi-veg-badge">JAIN ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">The Sabudana Vada during Navratri was a revelation. Can't believe this is KFC! My kids go crazy for it. The crispy texture is spot on.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testi-avatar" alt="Rajan" />
+          <div>
+            <div class="testi-name">Rajan Sharma</div>
+            <div class="testi-location">Delhi, NCR</div>
+          </div>
+          <div class="testi-veg-badge">FASTING ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">As a strict vegetarian, I always worried about cross-contamination. KFC's pure veg kitchen gives me full trust. The paneer burger is insanely good.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="testi-avatar" alt="Sneha" />
+          <div>
+            <div class="testi-name">Sneha Iyer</div>
+            <div class="testi-location">Mumbai, Maharashtra</div>
+          </div>
+          <div class="testi-veg-badge">VEG ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Ordered the family combo for Diwali. Amazing value, amazing taste. The Aam Panna drink was a highlight. Will order every week without question!</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" class="testi-avatar" alt="Vikram" />
+          <div>
+            <div class="testi-name">Vikram Patel</div>
+            <div class="testi-location">Bangalore, Karnataka</div>
+          </div>
+          <div class="testi-veg-badge">VEG ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">My in-laws are strictly Jain and they absolutely loved it. We went there during their visit and everyone was happy. That's a miracle in our family!</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/21.jpg" class="testi-avatar" alt="Aarti" />
+          <div>
+            <div class="testi-name">Aarti Gupta</div>
+            <div class="testi-location">Surat, Gujarat</div>
+          </div>
+          <div class="testi-veg-badge">JAIN ✓</div>
+        </div>
+      </div>
+
+      <!-- Set B (duplicated for seamless loop) -->
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Finally a fast food place my whole family can eat at! The Jain burger is genuinely better than anything I've had elsewhere. Absolutely no compromise on taste.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="testi-avatar" alt="Priya" />
+          <div>
+            <div class="testi-name">Priya Mehta</div>
+            <div class="testi-location">Ahmedabad, Gujarat</div>
+          </div>
+          <div class="testi-veg-badge">JAIN ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">The Sabudana Vada during Navratri was a revelation. Can't believe this is KFC! My kids go crazy for it. The crispy texture is spot on.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testi-avatar" alt="Rajan" />
+          <div>
+            <div class="testi-name">Rajan Sharma</div>
+            <div class="testi-location">Delhi, NCR</div>
+          </div>
+          <div class="testi-veg-badge">FASTING ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">As a strict vegetarian, I always worried about cross-contamination. KFC's pure veg kitchen gives me full trust. The paneer burger is insanely good.</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="testi-avatar" alt="Sneha" />
+          <div>
+            <div class="testi-name">Sneha Iyer</div>
+            <div class="testi-location">Mumbai, Maharashtra</div>
+          </div>
+          <div class="testi-veg-badge">VEG ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Ordered the family combo for Diwali. Amazing value, amazing taste. The Aam Panna drink was a highlight. Will order every week without question!</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" class="testi-avatar" alt="Vikram" />
+          <div>
+            <div class="testi-name">Vikram Patel</div>
+            <div class="testi-location">Bangalore, Karnataka</div>
+          </div>
+          <div class="testi-veg-badge">VEG ✓</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">My in-laws are strictly Jain and they absolutely loved it. We went there during their visit and everyone was happy. That's a miracle in our family!</div>
+        <div class="testi-author">
+          <img src="https://randomuser.me/api/portraits/women/21.jpg" class="testi-avatar" alt="Aarti" />
+          <div>
+            <div class="testi-name">Aarti Gupta</div>
+            <div class="testi-location">Surat, Gujarat</div>
+          </div>
+          <div class="testi-veg-badge">JAIN ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="curve-bottom">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+      <path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" fill="#FFF9F0"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOCATIONS
+     ============================================================ -->
+<section id="locations">
+  <div class="container">
+    <div class="locations-header fade-up">
+      <div class="section-tag">📍 Find Us</div>
+      <h2 class="section-heading">500+ Locations, <span>Near You</span></h2>
+      <p class="section-sub" style="margin: 0 auto;">Pure veg kitchens in every major city. Your cravings, answered everywhere.</p>
+    </div>
+
+    <div class="city-tabs fade-up">
+      <button class="city-tab active" onclick="switchCity('mumbai')">🏙️ Mumbai</button>
+      <button class="city-tab" onclick="switchCity('delhi')">🏛️ Delhi</button>
+      <button class="city-tab" onclick="switchCity('ahmedabad')">🌇 Ahmedabad</button>
+      <button class="city-tab" onclick="switchCity('bangalore')">🌳 Bangalore</button>
+    </div>
+
+    <!-- Mumbai -->
+    <div class="city-panel active fade-up" id="panel-mumbai">
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Bandra West</div>
+        <div class="outlet-address">Shop 12, Linking Road, Near Khar Station, Bandra West, Mumbai 400050</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+          <span class="outlet-tag tag-24h">🕐 Open 24h</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Andheri East</div>
+        <div class="outlet-address">G-Floor, Marol Complex, MIDC Road, Andheri East, Mumbai 400069</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Borivali West</div>
+        <div class="outlet-address">Infiniti Mall, New Link Road, Borivali West, Mumbai 400092</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+          <span class="outlet-tag tag-24h">🕐 Open 24h</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+    </div>
+
+    <!-- Delhi -->
+    <div class="city-panel" id="panel-delhi">
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Connaught Place</div>
+        <div class="outlet-address">Block N, Connaught Place, New Delhi 110001</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">South Ex Part 2</div>
+        <div class="outlet-address">Shop 15, Ring Road, South Extension Part 2, New Delhi 110049</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-24h">🕐 Open 24h</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Vasant Kunj</div>
+        <div class="outlet-address">DLF Promenade, Nelson Mandela Marg, Vasant Kunj, New Delhi 110070</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+    </div>
+
+    <!-- Ahmedabad -->
+    <div class="city-panel" id="panel-ahmedabad">
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">CG Road</div>
+        <div class="outlet-address">Swastik Char Rasta, CG Road, Ahmedabad, Gujarat 380009</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+          <span class="outlet-tag tag-24h">🕐 Open 24h</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Satellite</div>
+        <div class="outlet-address">Prahlad Nagar Garden Road, Satellite, Ahmedabad 380015</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Navrangpura</div>
+        <div class="outlet-address">Commerce House, Navrangpura, Ahmedabad, Gujarat 380009</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+    </div>
+
+    <!-- Bangalore -->
+    <div class="city-panel" id="panel-bangalore">
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Koramangala</div>
+        <div class="outlet-address">Forum Mall, Hosur Road, Koramangala, Bangalore 560095</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+          <span class="outlet-tag tag-24h">🕐 Open 24h</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Indiranagar</div>
+        <div class="outlet-address">100 Feet Road, Indiranagar, Bangalore, Karnataka 560038</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+      <div class="outlet-card">
+        <div class="outlet-icon">🏬</div>
+        <div class="outlet-name">Whitefield</div>
+        <div class="outlet-address">Phoenix Marketcity, Whitefield Main Road, Bangalore 560066</div>
+        <div class="outlet-tags">
+          <span class="outlet-tag tag-veg">🌱 Pure Veg</span>
+          <span class="outlet-tag tag-jain">🙏 Jain Menu</span>
+        </div>
+        <button class="outlet-dir-btn">Get Directions →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-badge" style="width:48px;height:48px;margin-bottom:16px;">KFC</div>
+        <div class="footer-brand-name">KITCHEN FRESH CREATIONS</div>
+        <div class="footer-brand-tagline">INDIA'S PURE VEG REVOLUTION</div>
+        <p class="footer-desc">Reimagining fast food for the India that believes in purity of taste and trust of ingredients. 100% vegetarian, 100% delicious.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="Twitter">🐦</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+          <a href="#" class="social-btn" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Veg Burgers</a></li>
+          <li><a href="#">Crispy Snacks</a></li>
+          <li><a href="#">Jain Meals</a></li>
+          <li><a href="#">Fasting Specials</a></li>
+          <li><a href="#">Combos & Meals</a></li>
+          <li><a href="#">Beverages</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press & Media</a></li>
+          <li><a href="#">Franchise</a></li>
+          <li><a href="#">CSR</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Find a Store</a></li>
+          <li><a href="#">Allergen Info</a></li>
+          <li><a href="#">Nutrition Guide</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2025 Kitchen Fresh Creations Pvt. Ltd. All Rights Reserved. FSSAI Lic. No. 10019022001234</div>
+      <div class="veg-disclaimer">
+        <div class="veg-square"></div>
+        100% Vegetarian Kitchens — Certified
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky-cta" id="mobileCta">
+  <a href="#locations" class="sticky-cta-btn sticky-cta-order">🛒 Order Now</a>
+  <a href="#menu" class="sticky-cta-btn sticky-cta-menu">📋 View Menu</a>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* --- Loader --- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2000);
+});
+
+/* --- Sticky Header --- */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* --- Mobile Menu --- */
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* --- Intersection Observer (fade-up) --- */
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => observer.observe(el));
+
+/* --- Counter Animation --- */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  const suffix = el.dataset.count.includes('+') ? '+' : '';
+  let start = 0;
+  const duration = 1800;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + (progress === 1 ? '+' : '');
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const counterEls = document.querySelectorAll('.trust-card-num[data-count]');
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.animated) {
+      e.target.dataset.animated = 'true';
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counterEls.forEach(el => counterObs.observe(el));
+
+/* --- City Tabs --- */
+function switchCity(city) {
+  document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.city-panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-' + city).classList.add('active');
+}
+
+/* --- Smooth scroll for anchor links --- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
